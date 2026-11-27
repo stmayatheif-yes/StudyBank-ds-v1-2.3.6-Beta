@@ -566,7 +566,8 @@ function getEntCounts() {
 }
 
 function getAdultHorses() {
-  return Array.from(horses.values()).filter(h => h.age >= 1.0 && h.age <= 14.0);
+  const validStables = new Set(allBuildings().filter(b => b.t === "e1" && b.p >= 1 && ok(b)).map(b => K(b.x, b.y)));
+  return Array.from(horses.values()).filter(h => validStables.has(h.stableKey) && h.age >= 1.0 && h.age <= 14.0);
 }
 
 function getTrainedAdultHorses() {
@@ -1742,6 +1743,7 @@ function finishMove(x, y) {
   if (oldK !== newK) {
     residents.forEach(r => { if (r.houseKey === oldK) r.houseKey = newK; if (r.jobKey === oldK) r.jobKey = newK; });
     if (b.hk && households.get(b.hk)) households.get(b.hk).homeKey = newK;
+    if (T.ent === "stable") horses.forEach(h => { if (h.stableKey === oldK) h.stableKey = newK; });
   }
   movingB = null; dirty(); say("已搬移" + T.n);
 }
@@ -1761,6 +1763,10 @@ function removeB(b) {
       ids.forEach(id => leaveResident(residents.get(id) || { id, log: [] }, "家園拆除"));
       households.delete(b.hk);
     }
+  }
+  if (T.ent === "stable") {
+    const sk = K(b.x, b.y);
+    horses.forEach((h, id) => { if (h.stableKey === sk) horses.delete(id); });
   }
   hideCard(); say("已移除 " + T.n + "，退還 " + back + " 文"); dirty();
 }
