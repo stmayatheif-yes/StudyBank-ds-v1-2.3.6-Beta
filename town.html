@@ -595,7 +595,26 @@ function genHorseName() {
   return randOf(HORSE_P1) + "#" + nextHorseId;
 }
 
-function mkHorse(opts) {
+function mkHorse(opts = {}) {
+  const id = nextHorseId++;
+  const coatIdx = opts.coatIdx != null ? opts.coatIdx : (Math.random() * HORSE_COATS.length | 0);
+  const age = opts.age != null ? opts.age : 1.0;
+  const info = pickFamousHorseData();
+
+  const h = {
+    id,
+    coatIdx,
+    age,
+    train: opts.train != null ? opts.train : 0,
+    wins: opts.wins || 0,
+    races: opts.races || 0,
+    stableKey: opts.stableKey != null ? opts.stableKey : null,
+    status: opts.status || (age < 1.0 ? "幼駒成長中" : "馬廄休養"),
+    ...info
+  };
+  horses.set(id, h);
+  return h;
+}
   const id = nextHorseId++;
   const coatIdx = opts.coatIdx != null ? opts.coatIdx : (Math.random() * HORSE_COATS.length | 0);
 
@@ -3542,39 +3561,40 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) save(
 })();
 
   function showHorseLore(horseId) {
-  const h = horses.get(Number(horseId)) || horses.get(horseId);
-  if (!h) return;
-  const ref = FAMOUS_HORSES.find(f => f.name === h.name) || {};
-  const era = h.era || ref.era || "民間良駒";
-  const tierName = h.tierName || ref.tierName || "一般戰馬";
-  const desc = h.desc || ref.desc || "由本地馬廄悉心培育的良駒，體格健壯。";
+    const h = horses.get(Number(horseId)) || horses.get(horseId);
+    if (!h) return;
+    const ref = FAMOUS_HORSES.find(f => f.name === h.name) || {};
+    const era = h.era || ref.era || "民間良駒";
+    const tierName = h.tierName || ref.tierName || "一般戰馬";
+    const desc = h.desc || ref.desc || "由本地馬廄悉心培育的良駒，體格健壯。";
 
-  let modal = document.getElementById("horseLoreModal");
-  if (!modal) {
-    modal = document.createElement("div");
-    modal.id = "horseLoreModal";
-    modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;";
-    modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
-    document.body.appendChild(modal);
+    let modal = document.getElementById("horseLoreModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "horseLoreModal";
+      modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;";
+      modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+      document.body.appendChild(modal);
+    }
+    modal.innerHTML = `
+      <div style="background:#1e242b;color:#f3f4f6;border:1px solid #4b5563;border-radius:12px;padding:20px;max-width:360px;width:90%;box-shadow:0 10px 25px rgba(0,0,0,0.5);font-family:sans-serif;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:20px;color:#fbbf24;">🐎 ${h.name}</h3>
+          <button onclick="document.getElementById('horseLoreModal').style.display='none'" style="background:none;border:none;color:#9ca3af;font-size:20px;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:12px;color:#60a5fa;margin-bottom:10px;">${era} ｜ ${tierName}</div>
+        <p style="font-size:14px;line-height:1.6;color:#e5e7eb;background:#111827;padding:12px;border-radius:8px;margin:0 0 12px 0;">${desc}</p>
+        <div style="font-size:13px;color:#d1d5db;display:flex;justify-content:space-between;">
+          <span>⚡ 速度：<b>${Math.round(h.spd || 0)}</b></span>
+          <span>🛡️ 耐力：<b>${Math.round(h.stam || 100)}</b></span>
+          <span>🎂 年齡：<b>${(h.age || 1).toFixed(1)}歲</b></span>
+        </div>
+      </div>
+    `;
+    modal.style.display = "flex";
   }
-  modal.innerHTML = `
-    <div style="background:#1e242b;color:#f3f4f6;border:1px solid #4b5563;border-radius:12px;padding:20px;max-width:360px;width:90%;box-shadow:0 10px 25px rgba(0,0,0,0.5);font-family:sans-serif;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <h3 style="margin:0;font-size:20px;color:#fbbf24;">🐎 ${h.name}</h3>
-        <button onclick="document.getElementById('horseLoreModal').style.display='none'" style="background:none;border:none;color:#9ca3af;font-size:20px;cursor:pointer;">✕</button>
-      </div>
-      <div style="font-size:12px;color:#60a5fa;margin-bottom:10px;">${era} ｜ ${tierName}</div>
-      <p style="font-size:14px;line-height:1.6;color:#e5e7eb;background:#111827;padding:12px;border-radius:8px;margin:0 0 12px 0;">${desc}</p>
-      <div style="font-size:13px;color:#d1d5db;display:flex;justify-content:space-between;">
-        <span>⚡ 速度：<b>${Math.round(h.spd || 0)}</b></span>
-        <span>🛡️ 耐力：<b>${Math.round(h.stam || 100)}</b></span>
-        <span>🎂 年齡：<b>${(h.age || 1).toFixed(1)}歲</b></span>
-      </div>
-    </div>
-  `;
-  modal.style.display = "flex";
-}
-  
+  window.showHorseLore = showHorseLore;
+})();
 </script>
 </body>
-Balancing town stage requirements and horse racing progression
+</html>
