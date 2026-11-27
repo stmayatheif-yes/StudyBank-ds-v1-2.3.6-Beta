@@ -511,7 +511,66 @@ const JOB_TIERS = {
 // ============================================================
 // 5B. 娛樂與賽馬系統（馬廄 → 馬場 → 賽馬競技場）
 // ============================================================
+
+const FAMOUS_HORSES = [
+  // 第一梯隊：神話傳說級（極速 86~98）
+  { name: "飛黃", era: "先秦上古傳說", tier: 1, tierName: "第一梯隊・神話傳說級", spd: [90, 98], stam: [85, 95], desc: "又稱乘黃，黃帝所乘神馬，背上有角，傳說日行萬里。" },
+  { name: "吉量", era: "先秦上古傳說", tier: 1, tierName: "第一梯隊・神話傳說級", spd: [86, 95], stam: [85, 95], desc: "《山海經》記載的神馬，白身黑鬣、目若黃金，傳說乘之可壽千歲。" },
+  { name: "騶吾", era: "秦漢祥瑞文獻", tier: 1, tierName: "第一梯隊・神話傳說級", spd: [86, 94], stam: [85, 95], desc: "又稱騶虞，漢代文獻記載的祥瑞神駒，日行千里。" },
+  { name: "絕地", era: "周穆王八駿", tier: 1, tierName: "第一梯隊・神話傳說級", spd: [88, 96], stam: [82, 92], desc: "周穆王八駿之一，《拾遺記》形容其「足不踐土」，奔跑如飛。" },
+  { name: "翻羽", era: "周穆王八駿", tier: 1, tierName: "第一梯隊・神話傳說級", spd: [87, 95], stam: [82, 92], desc: "周穆王八駿之一，速度極快，奔跑時快過飛鳥。" },
+  { name: "奔霄", era: "周穆王八駿", tier: 1, tierName: "第一梯隊・神話傳說級", spd: [87, 95], stam: [85, 94], desc: "周穆王八駿之一，夜行萬里而不疲。" },
+  { name: "超影", era: "周穆王八駿", tier: 1, tierName: "第一梯隊・神話傳說級", spd: [88, 96], stam: [80, 90], desc: "周穆王八駿之一，《拾遺記》記載其「越影而逐日」。" },
+
+  // 第二梯隊：頂級爆發衝刺型（極速 74~86）
+  { name: "汗血寶馬", era: "漢代西域大宛", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [78, 86], stam: [75, 85], desc: "漢武帝自西域大宛引進的天馬，短途衝刺極速居歷史之冠。" },
+  { name: "赤兔", era: "三國名駒", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [78, 86], stam: [76, 86], desc: "原屬呂布、後歸關羽，《曹瞞傳》記「人中有呂布，馬中有赤兔」。" },
+  { name: "絕影", era: "三國曹魏", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [76, 85], stam: [72, 82], desc: "曹操坐騎，宛城之戰中箭仍高速突圍，意為快到連影子都跟不上。" },
+  { name: "照夜白", era: "盛唐御馬", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [74, 83], stam: [72, 82], desc: "唐玄宗御馬，西域進貢良駒，名畫家韓幹曾為其繪《照夜白圖》。" },
+  { name: "玉獅子", era: "五代兩宋傳說", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [74, 83], stam: [74, 84], desc: "又稱照夜玉獅子，通體雪白的西域良駒，見於《水滸傳》與評書。" },
+  { name: "奔霄驄", era: "清代乾隆十駿", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [75, 84], stam: [74, 84], desc: "乾隆十駿之一，西域進貢名駒，郎世寧曾奉命為其繪像。" },
+  { name: "霹靂驤", era: "清代乾隆十駿", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [75, 84], stam: [73, 83], desc: "乾隆十駿之一，具備中亞名駒血統，短距離爆發力極強。" },
+  { name: "追風", era: "秦始皇七名馬", tier: 2, tierName: "第二梯隊・頂級爆發衝刺型", spd: [74, 82], stam: [72, 82], desc: "《古今注》記載秦始皇七匹名馬之首，奔馳如風。" },
+
+  // 第三梯隊：高機動與長途耐力型（速度 62~75，耐力 82~96）
+  { name: "烏騅", era: "秦末西楚", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [68, 75], stam: [86, 96], desc: "西楚霸王項羽坐騎，負重甲仍能日行數百里、衝陣如飛。" },
+  { name: "的盧", era: "三國蜀漢", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [66, 74], stam: [84, 94], desc: "劉備坐騎，以「一躍三丈」飛越檀溪救主聞名於世。" },
+  { name: "白鶴", era: "三國曹魏", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [66, 74], stam: [84, 93], desc: "曹洪坐騎，《拾遺記》讚其「憑空虛躍」，敏捷與彈跳極佳。" },
+  { name: "颯露紫", era: "唐代昭陵六駿", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [67, 75], stam: [85, 95], desc: "唐太宗李世民平定王世充時的戰馬，中箭仍奮勇衝鋒。" },
+  { name: "特勒驃", era: "唐代昭陵六駿", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [66, 74], stam: [85, 95], desc: "唐太宗平定宋金剛時的坐騎，耐力與衝陣能力極強。" },
+  { name: "拳毛騧", era: "唐代昭陵六駿", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [65, 73], stam: [88, 96], desc: "唐太宗平定劉黑闥時的戰馬，身中九箭仍堅持奔馳。" },
+  { name: "獅子驄", era: "唐代貞觀", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [67, 75], stam: [83, 92], desc: "唐太宗年輕時馴服的烈馬，性情剛烈、腳力驚人。" },
+  { name: "忽雷駁", era: "隋唐名將坐騎", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [65, 73], stam: [84, 93], desc: "唐代名將秦瓊坐騎，見於《唐國史補》，以耐力與爆發著稱。" },
+  { name: "五明驥", era: "南北朝北魏", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [68, 75], stam: [82, 90], desc: "北魏名將楊大眼坐騎，傳說平原奔襲時能與飛鳥並駕。" },
+  { name: "望雲騅", era: "唐代德宗", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [62, 70], stam: [88, 96], desc: "唐德宗避難奉天時的坐騎，跋涉險阻、耐力極強。" },
+  { name: "烏雲踏雪", era: "兩宋水滸傳說", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [64, 72], stam: [84, 92], desc: "宋太宗御賜名駒，原為呼延灼所乘，後歸宋江，四蹄雪白。" },
+  { name: "賽龍雀", era: "兩宋抗金傳說", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [65, 73], stam: [85, 93], desc: "《說岳全傳》中岳飛與楊家將傳說裡的沙場名駒。" },
+  { name: "白龍", era: "明成祖九逸", tier: 3, tierName: "第三梯隊・高機動長途耐力型", spd: [65, 73], stam: [86, 94], desc: "明成祖朱棣靖難之役時的戰馬，擅長北方長途奔襲。" },
+
+  // 第四梯隊：儀仗與表演型（競速 52~62）
+  { name: "爪黃飛電", era: "三國曹魏", tier: 4, tierName: "第四梯隊・儀仗與名駒風采", spd: [55, 62], stam: [75, 85], desc: "曹操凱旋與重大儀仗場合騎乘的名馬，氣質高貴威武。" },
+  { name: "舞馬", era: "盛唐宮廷", tier: 4, tierName: "第四梯隊・儀仗與名駒風采", spd: [52, 60], stam: [78, 88], desc: "唐玄宗訓練能隨《傾杯樂》節拍起舞的宮廷名馬，步伐協調優雅。" }
+];  
+  
 let horses = new Map();
+
+  function pickFamousHorseData() {
+  const used = new Set(Array.from(horses.values()).map(h => h.name));
+  const pool = FAMOUS_HORSES.filter(f => !used.has(f.name));
+  const list = pool.length ? pool : FAMOUS_HORSES;
+  const src = list[Math.floor(Math.random() * list.length)];
+  const rand = ([min, max]) => Math.round(min + Math.random() * (max - min));
+  return {
+    name: src.name,
+    era: src.era,
+    tier: src.tier,
+    tierName: src.tierName,
+    desc: src.desc,
+    spd: rand(src.spd),
+    stam: rand(src.stam)
+  };
+}
+  
 let nextHorseId = 1;
 let raceOpen = false;
 let raceConfig = { size: 4, betAmount: 100, betHorseId: null, pickedIds: [] };
@@ -539,16 +598,12 @@ function genHorseName() {
 function mkHorse(opts) {
   const id = nextHorseId++;
   const coatIdx = opts.coatIdx != null ? opts.coatIdx : (Math.random() * HORSE_COATS.length | 0);
+
+  const info = pickFamousHorseData();
+  
   const h = {
     id,
-    name: opts.name || genHorseName(),
-    coatIdx,
-    age: opts.age != null ? opts.age : 0.2,
-    train: opts.train != null ? opts.train : 0,
-    wins: opts.wins || 0,
-    races: opts.races || 0,
-    stableKey: opts.stableKey != null ? opts.stableKey : null,
-    status: opts.status || "馬廄休養"
+    ...info
   };
   horses.set(id, h);
   return h;
@@ -3361,7 +3416,7 @@ function renderRaceModal() {
     const isBet = raceConfig.betHorseId === h.id;
     const coat = HORSE_COATS[h.coatIdx % HORSE_COATS.length];
     return '<div class="horse-chip' + (isBet ? ' bet' : isPicked ? ' sel' : '') + '">' +
-      '<span>🐴 <b>' + h.name + '</b>（' + coat.name + '·' + Math.floor(h.age) + '歲·訓' + Math.floor(h.train) + '·勝' + h.wins + '）</span>' +
+      '<span onclick="showHorseLore(' + h.id + ')" style="cursor:pointer;" title="點擊查看歷史背景">🐴 <b style="color:#8a5f12;text-decoration:underline;">' + h.name + '</b>（' + coat.name + '·' + Math.floor(h.age) + '歲·訓' + Math.floor(h.train) + '·勝' + h.wins + '）</span>' +
       '<button type="button" data-pickh="' + h.id + '" style="padding:2px 6px;font-size:.74rem;border-radius:6px;border:1px solid rgba(29,58,53,.3);background:rgba(255,255,255,.5);cursor:pointer">' + (isPicked ? '已指定出賽' : '指定出賽') + '</button>' +
       '<button type="button" data-beth="' + h.id + '" style="padding:2px 6px;font-size:.74rem;border-radius:6px;border:1px solid #8a5f12;background:' + (isBet ? '#8a5f12;color:#fff' : 'rgba(255,255,255,.6)') + ';cursor:pointer">' + (isBet ? '★本輪押注' : '押這匹') + '</button>' +
       '</div>';
@@ -3484,6 +3539,41 @@ requestAnimationFrame(loop);
 setInterval(hud, 250); setInterval(save, 15000);
 document.addEventListener("visibilitychange", () => { if (document.hidden) save(); }); addEventListener("pagehide", save);
 })();
+
+  function showHorseLore(horseId) {
+  const h = horses.get(Number(horseId)) || horses.get(horseId);
+  if (!h) return;
+  const ref = FAMOUS_HORSES.find(f => f.name === h.name) || {};
+  const era = h.era || ref.era || "民間良駒";
+  const tierName = h.tierName || ref.tierName || "一般戰馬";
+  const desc = h.desc || ref.desc || "由本地馬廄悉心培育的良駒，體格健壯。";
+
+  let modal = document.getElementById("horseLoreModal");
+  if (!modal) {
+    modal = document.createElement("div");
+    modal.id = "horseLoreModal";
+    modal.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:9999;";
+    modal.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+    document.body.appendChild(modal);
+  }
+  modal.innerHTML = `
+    <div style="background:#1e242b;color:#f3f4f6;border:1px solid #4b5563;border-radius:12px;padding:20px;max-width:360px;width:90%;box-shadow:0 10px 25px rgba(0,0,0,0.5);font-family:sans-serif;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;font-size:20px;color:#fbbf24;">🐎 ${h.name}</h3>
+        <button onclick="document.getElementById('horseLoreModal').style.display='none'" style="background:none;border:none;color:#9ca3af;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <div style="font-size:12px;color:#60a5fa;margin-bottom:10px;">${era} ｜ ${tierName}</div>
+      <p style="font-size:14px;line-height:1.6;color:#e5e7eb;background:#111827;padding:12px;border-radius:8px;margin:0 0 12px 0;">${desc}</p>
+      <div style="font-size:13px;color:#d1d5db;display:flex;justify-content:space-between;">
+        <span>⚡ 速度：<b>${Math.round(h.spd || 0)}</b></span>
+        <span>🛡️ 耐力：<b>${Math.round(h.stam || 100)}</b></span>
+        <span>🎂 年齡：<b>${(h.age || 1).toFixed(1)}歲</b></span>
+      </div>
+    </div>
+  `;
+  modal.style.display = "flex";
+}
+  
 </script>
 </body>
 Balancing town stage requirements and horse racing progression
