@@ -602,10 +602,19 @@ function stepHorses(dt) {
   const hasFeed = (SUP.wheat || 0) >= 1;
   const feedMult = hasFeed ? 1.0 : 0.55;
 
-  horses.forEach(h => {
+  const stableCounts = new Map();
+  horses.forEach((h, id) => {
     if (h.stableKey == null || !validSet.has(h.stableKey)) {
-      if (validStableKeys.length > 0) h.stableKey = validStableKeys[0];
+      horses.delete(id);
+      return;
     }
+    const cnt = stableCounts.get(h.stableKey) || 0;
+    if (cnt >= 4) {
+      horses.delete(id);
+      return;
+    }
+    stableCounts.set(h.stableKey, cnt + 1);
+    
     const prevAge = h.age;
     // 每 1 個遊戲日（360秒）馬匹成長 1 歲
     h.age = +(h.age + (dt / 360) * feedMult).toFixed(3);
