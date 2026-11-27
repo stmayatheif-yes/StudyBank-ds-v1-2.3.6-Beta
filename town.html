@@ -1,9 +1,14 @@
+
+
+
+「HTML」圖示
+town-v17
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>山河築夢 V16・介面與建築校正版</title>
+<title>山河築夢 V17・繁華都會與賽馬盛會版</title>
 <style>
 :root{--ink:#1d3a35;--cel:#dde7df;--amb:#d39a2f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -129,6 +134,21 @@ body.obs #govModal{display:none!important}
 #pediaBody h4{margin:10px 0 4px;font-size:.92rem}
 .pedia-card{padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.4);border:1px solid rgba(29,58,53,.16);margin-bottom:6px}
 .pedia-sub{font-size:.78rem;opacity:.88;margin-top:2px}
+#bRace{padding:3px 8px;font-size:.78rem;background:rgba(211,154,47,.32);border-radius:8px;cursor:pointer;border:1px solid #8a5f12;font-weight:bold;display:none}
+#raceModal{position:fixed;left:8px;right:8px;top:calc(104px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;padding:12px;overflow:hidden;z-index:7}
+#raceModal .eh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}
+#raceModal .eh button{padding:5px 12px;border-radius:8px;border:1px solid rgba(29,58,53,.3);background:transparent;cursor:pointer}
+#raceBody{overflow:auto;font-size:.85rem;line-height:1.62}
+.race-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.race-opt{padding:6px 4px;border-radius:8px;border:1px solid rgba(29,58,53,.26);background:rgba(255,255,255,.35);cursor:pointer;text-align:center;font-size:.8rem}
+.race-opt.on{background:var(--amb);border-color:#8a5f12;color:#2a1d05;font-weight:bold}
+.race-opt:disabled{opacity:.42;cursor:not-allowed}
+.horse-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;margin:3px;border-radius:8px;border:1px solid rgba(29,58,53,.26);background:rgba(255,255,255,.45);cursor:pointer;font-size:.8rem}
+.horse-chip.sel{background:rgba(92,138,88,.28);border-color:#3a5e37;font-weight:bold}
+.horse-chip.bet{background:var(--amb);border-color:#8a5f12;color:#2a1d05;font-weight:bold}
+.round-box{padding:7px 9px;border-radius:8px;background:rgba(255,255,255,.42);border:1px solid rgba(29,58,53,.18);margin:6px 0}
+.round-title{font-weight:bold;color:#1d3a35;margin-bottom:3px;border-bottom:1px dashed rgba(29,58,53,.2);padding-bottom:2px}
+body.obs #raceModal{display:none!important}
 </style>
 </head>
 <body>
@@ -142,7 +162,7 @@ body.obs #govModal{display:none!important}
   </div>
   <div class="pn" id="stats">
     <span>居民 <b id="sPop">0</b></span><span>糧食 <b id="sFood">0</b></span><span>幸福 <b id="sHap">0</b>%</span><span>鎮庫 <b id="sM">0</b></span>
-    <button id="bGov">政務</button><button id="bRoster">名冊</button><button id="bChron">史志</button><button id="bPedia">百科</button><button id="bEco">經濟</button><button id="bReset">重來</button>
+    <button id="bRace">賽馬</button><button id="bGov">政務</button><button id="bRoster">名冊</button><button id="bChron">史志</button><button id="bPedia">百科</button><button id="bEco">經濟</button><button id="bReset">重來</button>
   </div>
 </div>
 <div id="zoom">
@@ -160,6 +180,7 @@ body.obs #govModal{display:none!important}
 <div id="stageModal" class="pn"><div class="eh"><b>城鎮規模與晉升指南</b><button id="stageX">關閉</button></div><div id="stageBody"></div></div>
 <div id="wxModal" class="pn"><div class="eh"><b>四季與天象控制</b><button id="wxX">關閉</button></div><div id="wxBody"></div></div>
 <div id="govModal" class="pn"><div class="eh"><b>行政治理・稅率與文教總覽</b><button id="govX">關閉</button></div><div id="govBody"></div></div>
+<div id="raceModal" class="pn"><div class="eh"><b>🏇 皇家賽馬大會・馬政與博弈</b><button id="raceX">關閉</button></div><div id="raceBody"></div></div>
 <div id="resCard" class="pn"><div class="rh"><b id="resName">居民</b><button id="resX">關閉</button></div><div class="body" id="resBody"></div></div>
 <div id="debug" class="pn"></div>
 <div id="sub" class="pn"></div>
@@ -331,6 +352,11 @@ const CAT = {
     { id: "u3", n: "藏書閣", c: 320, h: 34, r: 15, w: ["#cbb89d", "#a6947b"], f: ["#5a4b6e", "#433754", "#6f5d87"], d: "flag", jobs: 3, bt: 24, edu: 28 },
     { id: "u4", sz: [3, 3], n: "文廟", c: 420, h: 32, r: 17, w: ["#e0c28b", "#ba9c66"], f: ["#b88328", "#8f631b", "#cf9838"], d: "lan2", jobs: 4, bt: 28, edu: 35 }
   ],
+  ent: [
+    { id: "e1", sz: [2, 1], n: "馬廄", c: 280, h: 20, r: 11, w: ["#c9a679", "#a3835a"], f: ["#7a5436", "#5c3e26", "#916644"], d: "stable", jobs: 3, bt: 20, ent: "stable", unlockStage: 3 },
+    { id: "e2", sz: [2, 2], n: "馬場", c: 360, h: 8, r: 4, w: ["#bfa178", "#9c805a"], f: ["#8a6843", "#6b4f31", "#a37c52"], d: "track", jobs: 3, bt: 24, ent: "track", unlockStage: 3 },
+    { id: "e3", sz: [3, 3], n: "賽馬競技場", c: 580, h: 26, r: 15, w: ["#e0c79c", "#baa177"], f: ["#b83b2b", "#8c291c", "#d14b3a"], d: "arena", jobs: 4, bt: 30, ent: "arena", unlockStage: 3 }
+  ],
   zone: [
     { id: "z_res", n: "居住區", c: 0, color: "rgba(76, 166, 108, 0.34)", stroke: "#2e7d4b" },
     { id: "z_com", n: "商業區", c: 0, color: "rgba(219, 154, 48, 0.34)", stroke: "#9c6711" },
@@ -343,7 +369,7 @@ const CAT = {
   ]
 };
 const TY = {}; Object.keys(CAT).forEach(c => CAT[c].forEach(v => { v.cat = c; TY[v.id] = v; }));
-const TOOLS = [["look", "探索"], ["road", "鋪路"], ["bridge", "橋樑"], ["zone", "區劃"], ["house", "民居"], ["farm", "農田"], ["shop", "商鋪"], ["work", "作坊"], ["civic", "公建"], ["culture", "文教"], ["park", "園景"], ["del", "拆除"]];
+const TOOLS = [["look", "探索"], ["road", "鋪路"], ["bridge", "橋樑"], ["zone", "區劃"], ["house", "民居"], ["farm", "農田"], ["shop", "商鋪"], ["work", "作坊"], ["civic", "公建"], ["culture", "文教"], ["ent", "娛樂"], ["park", "園景"], ["del", "拆除"]];
 const ROAD = 15;
 
 // ============================================================
@@ -455,7 +481,7 @@ let ECO = { food: 0, hap: 50, pop: 0, jobs: 0, employed: 0, biz: 0, sat: {} }, S
 let hov = null, VW = 0, VH = 0, DPR = 1, introOpen = false, cardB = null, resCardR = null;
 let buildDir = 0;
 let movingB = null; // 移動中的建築（原位置保留，放下時才搬移） // 建築朝向 0 南 1 東 2 北 3 西（R 鍵旋轉）
-let sel = { road: "r_stone", bridge: "b1", zone: "z_res", house: "h1", farm: "f1", shop: "s1", work: "w1", civic: "c1", culture: "u1", park: "p1" };
+let sel = { road: "r_stone", bridge: "b1", zone: "z_res", house: "h1", farm: "f1", shop: "s1", work: "w1", civic: "c1", culture: "u1", ent: "e1", park: "p1" };
 let govOpen = false;
 let zoneBoxStart = null;
 let policy = {
@@ -476,8 +502,149 @@ const JOB_TIERS = {
   w5: ["釀酒學徒", "熟練酒師", "酒坊掌櫃"],
   w6: ["磨坊幫工", "熟練磨師", "糧坊總管"],
   f1: ["耕作農夫", "熟練佃農", "老練農師"],
+  e1: ["馬廄馬夫", "資深飼馬官", "御馬監丞"],
+  e2: ["馬場馴馬師", "相馬名師", "伯樂宗師"],
+  e3: ["賽會執事", "馬政司儀", "皇家賽馬使"],
   default: ["初階學徒", "熟練匠役", "資深師傅"]
 };
+
+// ============================================================
+// 5B. 娛樂與賽馬系統（馬廄 → 馬場 → 賽馬競技場）
+// ============================================================
+let horses = new Map();
+let nextHorseId = 1;
+let raceOpen = false;
+let raceConfig = { size: 4, betAmount: 100, betHorseId: null, pickedIds: [] };
+let lastRaceReport = null;
+
+const HORSE_P1 = ["追風", "赤兔", "踏雪", "烏騅", "照夜", "飛電", "絕影", "流雲", "奔雷", "逐日", "凌霜", "驚鴻", "青驄", "紫電", "白龍", "赤霄"];
+const HORSE_P2 = ["駒", "王", "將", "星", "影", "風", "電", "霜", "龍", "豹", "駿", "驥"];
+const HORSE_COATS = [
+  { name: "棗紅", body: "#8c3b2b", mane: "#2b1810" },
+  { name: "雪白", body: "#f0ede6", mane: "#c7c0b2" },
+  { name: "烏黑", body: "#33363b", mane: "#17181a" },
+  { name: "栗黃", body: "#b87a3d", mane: "#4f3217" },
+  { name: "青驄", body: "#7f8c94", mane: "#384045" }
+];
+
+function genHorseName() {
+  const used = new Set(Array.from(horses.values()).map(h => h.name));
+  for (let i = 0; i < 40; i++) {
+    const n = randOf(HORSE_P1) + (Math.random() < 0.45 ? randOf(HORSE_P2) : "");
+    if (!used.has(n)) return n;
+  }
+  return randOf(HORSE_P1) + "#" + nextHorseId;
+}
+
+function mkHorse(opts) {
+  const id = nextHorseId++;
+  const coatIdx = opts.coatIdx != null ? opts.coatIdx : (Math.random() * HORSE_COATS.length | 0);
+  const h = {
+    id,
+    name: opts.name || genHorseName(),
+    coatIdx,
+    age: opts.age != null ? opts.age : 0.2,
+    train: opts.train != null ? opts.train : 0,
+    wins: opts.wins || 0,
+    races: opts.races || 0,
+    stableKey: opts.stableKey != null ? opts.stableKey : null,
+    status: opts.status || "馬廄休養"
+  };
+  horses.set(id, h);
+  return h;
+}
+
+function getEntCounts() {
+  let stables = 0, tracks = 0, arenas = 0;
+  forEachB(b => {
+    if (b.p < 1 || !ok(b)) return;
+    if (b.t === "e1") stables++;
+    else if (b.t === "e2") tracks++;
+    else if (b.t === "e3") arenas++;
+  });
+  return { stables, tracks, arenas };
+}
+
+function getAdultHorses() {
+  return Array.from(horses.values()).filter(h => h.age >= 1.0 && h.age <= 14.0);
+}
+
+function getTrainedAdultHorses() {
+  return getAdultHorses().filter(h => h.train >= 25);
+}
+
+function populateStable(b) {
+  const sk = K(b.x, b.y);
+  const existing = Array.from(horses.values()).filter(h => h.stableKey === sk);
+  if (existing.length > 0) return;
+  const h1 = mkHorse({ age: 1.4, train: 12, stableKey: sk });
+  const h2 = mkHorse({ age: 1.1, train: 8, stableKey: sk });
+  const h3 = mkHorse({ age: 0.35, train: 0, stableKey: sk });
+  addChronicle("馬政", "新落成的馬廄引入駿馬「" + h1.name + "」、「" + h2.name + "」與幼駒「" + h3.name + "」。", "first_stable_horses");
+}
+
+function stepHorses(dt) {
+  const ec = getEntCounts();
+  // 清理已拆除馬廄的歸屬或重新分配
+  const validStables = allBuildings().filter(b => b.t === "e1" && b.p >= 1 && ok(b));
+  const validStableKeys = validStables.map(b => K(b.x, b.y));
+  const validSet = new Set(validStableKeys);
+
+  // 計算馬場馴馬師品質加成
+  let trackQual = 1.0;
+  const tracks = allBuildings().filter(b => b.t === "e2" && b.p >= 1 && ok(b));
+  if (tracks.length > 0) {
+    trackQual = tracks.reduce((s, b) => s + getBuildingQualityMult(b), 0) / tracks.length;
+  }
+
+  // 飼料供給檢查（小麥）
+  const hasFeed = (SUP.wheat || 0) >= 1;
+  const feedMult = hasFeed ? 1.0 : 0.55;
+
+  horses.forEach(h => {
+    if (h.stableKey == null || !validSet.has(h.stableKey)) {
+      if (validStableKeys.length > 0) h.stableKey = validStableKeys[0];
+    }
+    const prevAge = h.age;
+    // 每 1 個遊戲日（360秒）馬匹成長 1 歲
+    h.age = +(h.age + (dt / 360) * feedMult).toFixed(3);
+    if (prevAge < 1.0 && h.age >= 1.0) {
+      addChronicle("馬政", "馬廄幼駒「" + h.name + "」已長大成年，可送往馬場受訓出賽！");
+    }
+    if (h.age > 14.5) {
+      addChronicle("馬政", "老驥「" + h.name + "」功成身退，於馬廄安享晚年。");
+      horses.delete(h.id);
+      return;
+    }
+    if (ec.tracks > 0 && h.age >= 0.8) {
+      h.status = "馬場受訓中";
+      const gain = dt * 0.42 * trackQual * feedMult * Math.min(1.6, 0.85 + ec.tracks * 0.15);
+      h.train = Math.min(100, +(h.train + gain).toFixed(2));
+    } else {
+      h.status = h.age < 1.0 ? "幼駒成長中" : "馬廄休養";
+    }
+  });
+
+  // 馬廄自然繁殖新幼駒（每座馬廄上限 4 匹）
+  if (validStables.length > 0 && Math.random() < dt * 0.012 * feedMult) {
+    for (const st of validStables) {
+      const sk = K(st.x, st.y);
+      const cnt = Array.from(horses.values()).filter(h => h.stableKey === sk).length;
+      if (cnt < 4) {
+        const foal = mkHorse({ age: 0.1, train: 0, stableKey: sk });
+        addChronicle("馬政", "馬廄喜添新幼駒「" + foal.name + "」。");
+        break;
+      }
+    }
+  }
+}
+
+function updateRaceBadge() {
+  const btn = $("#bRace");
+  if (!btn) return;
+  const ec = getEntCounts();
+  btn.style.display = (townStage >= 3 && ec.arenas > 0) ? "inline-flex" : "none";
+}
 
 function getCareerRank(r) {
   const sk = r.skill || 0;
@@ -880,8 +1047,9 @@ function evalTownStage() {
   if (nextStage > townStage) {
     townStage = nextStage;
     const st = STAGES[townStage];
-    addChronicle("晉升", "小鎮規模日盛，正式晉升為「" + st.name + "」！");
-    say("🎉 城鎮晉升為「" + st.name + "」！");
+    const extraUnlock = townStage === 3 ? "（已解鎖「娛樂・賽馬系統」！）" : "";
+    addChronicle("晉升", "小鎮規模日盛，正式晉升為「" + st.name + "」！" + extraUnlock);
+    say("🎉 城鎮晉升為「" + st.name + "」！" + extraUnlock);
   }
   const badge = $("#stageBadge");
   if (badge) badge.textContent = STAGES[townStage].name + " ▾";
@@ -1321,7 +1489,8 @@ function save() {
     residents.forEach(r => rs.push([r.id, r.name, r.gender, r.age, r.born, r.familyId, r.houseKey, r.jobKey, r.skill, r.wallet, rd(r.needs), +r.mood.toFixed(1), r.rel.parent, r.rel.spouse, r.rel.children, r.log.slice(-20)]));
     const hhs = [];
     households.forEach(h => hhs.push([h.id, h.homeKey, h.members, +h.wallet.toFixed(1)]));
-    localStorage.setItem(KEY, JSON.stringify({ v: 7, reg: worldRegion, ch, m: S.m, t: S.t, rp: +S.rp.toFixed(1), cam: { x: cam.x, y: cam.y, z: Z }, tool, sel, sp: speed, rs, hhs, nid: nextId, nhid: nextHouseId, bg: Array.from(bridges), bk: Array.from(bridgeKind.entries()), stg: townStage, chr: chronicle, ms: milestones, wx: { sa: seasonAuto, sm: seasonManual, wa: weatherAuto, wi: weatherId, ds: dockSilted, ac: activeChain }, pol: policy }));
+    const hrs = []; horses.forEach(h => hrs.push([h.id, h.name, h.coatIdx, +h.age.toFixed(3), +h.train.toFixed(2), h.wins, h.races, h.stableKey, h.status]));
+    localStorage.setItem(KEY, JSON.stringify({ v: 7, reg: worldRegion, ch, m: S.m, t: S.t, rp: +S.rp.toFixed(1), cam: { x: cam.x, y: cam.y, z: Z }, tool, sel, sp: speed, rs, hhs, nid: nextId, nhid: nextHouseId, bg: Array.from(bridges), bk: Array.from(bridgeKind.entries()), stg: townStage, chr: chronicle, ms: milestones, wx: { sa: seasonAuto, sm: seasonManual, wa: weatherAuto, wi: weatherId, ds: dockSilted, ac: activeChain }, pol: policy, hrs, nhrs: nextHorseId }));
   } catch (e) {}
 }
 function load() {
@@ -1371,6 +1540,8 @@ function load() {
       residents.set(a[0], { id: a[0], name: a[1], gender: a[2], age: a[3], born: a[4], familyId: a[5], houseKey: a[6], jobKey: a[7], skill: a[8], wallet: a[9], needs: a[10] || {}, mood: a[11] == null ? 50 : a[11], rel: { parent: a[12], spouse: a[13], children: a[14] || [] }, log: a[15] || [], x: 0, y: 0, tx: 0, ty: 0, px: -1, py: -1, state: "idle", timer: 0, target: null, path: null, pathIndex: 0, afterMove: "idle", phase: 0 });
     });
     (d.hhs || []).forEach(a => households.set(a[0], { id: a[0], homeKey: a[1], members: a[2] || [], wallet: a[3] || 0 }));
+    horses.clear(); (d.hrs || []).forEach(a => horses.set(a[0], { id: a[0], name: a[1], coatIdx: a[2] || 0, age: a[3] || 1, train: a[4] || 0, wins: a[5] || 0, races: a[6] || 0, stableKey: a[7], status: a[8] || "馬廄休養" }));
+    nextHorseId = d.nhrs || 1;
     nextId = d.nid || 1; nextHouseId = d.nhid || 1;
     S = { m: d.m == null ? 2400 : d.m, t: d.t == null ? 120 : d.t, rp: d.rp || 0 };
     if (d.cam) { cam.x = d.cam.x || 0; cam.y = d.cam.y || 0; Z = d.cam.z || Z; }
@@ -1457,7 +1628,7 @@ function migrateV2() {
     return true;
   } catch (e) { return false; }
 }
-function fresh() { movingB = null; buildDir = 0; pediaTab = "all"; chunks.clear(); residents.clear(); households.clear(); activeResidents.clear(); bridges = new Set(); bridgeKind = new Map(); townStage = 0; chronicle = []; milestones = {}; S = { m: 2400, t: 120, rp: 0 }; addRoad(DOCK.x, DOCK.y); addChronicle("建鎮", "在景和王朝的河畔碼頭立下界碑，開啟築夢之旅。", "found_town"); centerOn(DOCK.x - 2, DOCK.y + 2); }
+function fresh() { movingB = null; buildDir = 0; pediaTab = "all"; chunks.clear(); residents.clear(); households.clear(); activeResidents.clear(); horses.clear(); nextHorseId = 1; lastRaceReport = null; bridges = new Set(); bridgeKind = new Map(); townStage = 0; chronicle = []; milestones = {}; S = { m: 2400, t: 120, rp: 0 }; addRoad(DOCK.x, DOCK.y); addChronicle("建鎮", "在景和王朝的河畔碼頭立下界碑，開啟築夢之旅。", "found_town"); centerOn(DOCK.x - 2, DOCK.y + 2); }
 function centerOn(x, y) { cam.x = (x - y) * HW; cam.y = (x + y) * HH; }
 function home() { let sx = 0, sy = 0, n = 0; forEachB(b => { sx += b.x; sy += b.y; n++; }); if (n) centerOn(sx / n, sy / n); else centerOn(DOCK.x - 2, DOCK.y + 2); clampCam(); dirty(); }
 
@@ -1479,8 +1650,24 @@ function showCard(b) {
   }
   const sy = getSynergyBonus(b);
   if (sy.details.length) t += "\n相鄰加成 ×" + sy.mult + "（" + sy.details.join("、") + "）";
+  if (b.p >= 1 && T.cat === "ent") {
+    const ec = getEntCounts();
+    if (T.ent === "stable") {
+      const sk = K(b.x, b.y);
+      const myH = Array.from(horses.values()).filter(h => h.stableKey === sk);
+      t += "\n廄內駿馬（" + myH.length + "/4）：" + (myH.map(h => h.name + "(" + (h.age >= 1 ? "成年" : "幼駒") + "·訓" + Math.floor(h.train) + ")").join("、") || "暫無");
+    } else if (T.ent === "track") {
+      const trainees = getAdultHorses().length;
+      t += "\n在訓成年駿馬：" + trainees + " 匹（訓練度越高，賽馬奪冠機率越高）";
+    } else if (T.ent === "arena") {
+      t += "\n可出賽成年駿馬：" + getAdultHorses().length + " 匹（點擊下方「舉辦賽馬」開賽）";
+    }
+  }
   const upB = $("#cardUpg");
-  if (T.upTo && b.p >= 1) { const NT = TY[T.upTo], req = [T.upCost + "文"].concat(Object.keys(T.upReq || {}).map(g => GD[g].n + "×" + T.upReq[g])); upB.style.display = "block"; upB.textContent = "升級為" + NT.n + "（" + req.join("+") + "）"; }
+  if (T.ent === "arena" && b.p >= 1 && ok(b)) {
+    upB.style.display = "block";
+    upB.textContent = "🏇 舉辦賽馬大會";
+  } else if (T.upTo && b.p >= 1) { const NT = TY[T.upTo], req = [T.upCost + "文"].concat(Object.keys(T.upReq || {}).map(g => GD[g].n + "×" + T.upReq[g])); upB.style.display = "block"; upB.textContent = "升級為" + NT.n + "（" + req.join("+") + "）"; }
   else upB.style.display = "none";
   const movable = !(T.k === "pond" || T.k === "pavilion" || b.br);
   $("#cardRot").style.display = movable ? "block" : "none";
@@ -1578,7 +1765,7 @@ function removeB(b) {
   hideCard(); say("已移除 " + T.n + "，退還 " + back + " 文"); dirty();
 }
 $("#cardDel").onclick = () => { if (cardB) removeB(cardB); };
-$("#cardUpg").onclick = () => { if (cardB) upgradeBuilding(cardB); };
+$("#cardUpg").onclick = () => { if (!cardB) return; if (TY[cardB.t].ent === "arena") { closeAllModals(); raceOpen = true; $("#raceModal").style.display = "flex"; renderRaceModal(); return; } upgradeBuilding(cardB); };
 $("#cardRot").onclick = () => { if (cardB) rotateB(cardB); };
 $("#cardMove").onclick = () => { if (cardB) startMove(cardB); };
 $("#bPedia").onclick = () => { renderPedia(); $("#pedia").style.display = "flex"; };
@@ -1662,6 +1849,10 @@ function act(x, y) {
   }
   const T = curT();
   if (!T) return;
+  if (T.cat === "ent") {
+    const pre = checkEntPrereq(T);
+    if (!pre.ok) return say(pre.reason);
+  }
   if (S.m < T.c) return say("鎮庫不足，需要 " + T.c + " 文");
   if (!canPlaceB(x, y, T, buildDir)) {
     const cells = getFootprint(x, y, T, buildDir);
@@ -1714,7 +1905,7 @@ function pediaCard(v) {
   return '<div class="pedia-card"><b>' + v.n + '</b>　[' + w + '×' + d + ']　' + v.c + ' 文<div class="pedia-sub">' + parts.join('<br>') + '</div></div>';
 }
 function renderPedia() {
-  const tabs = [["all", "全部"], ["house", "住宅"], ["farm", "農牧"], ["work", "百工作坊"], ["shop", "商鋪"], ["civic", "公建"], ["culture", "文教"], ["park", "園景"], ["road", "道路"], ["bridge", "橋樑"]];
+  const tabs = [["all", "全部"], ["house", "住宅"], ["farm", "農牧"], ["work", "百工作坊"], ["shop", "商鋪"], ["civic", "公建"], ["culture", "文教"], ["ent", "娛樂"], ["park", "園景"], ["road", "道路"], ["bridge", "橋樑"]];
   const tabHtml = '<div class="pedia-tabs">' + tabs.map(t => '<button class="pedia-tab' + (pediaTab === t[0] ? ' on' : '') + '" data-ptab="' + t[0] + '">' + t[1] + '</button>').join("") + '</div>';
   const groups = Object.keys(CAT).filter(c => c !== "zone" && (pediaTab === "all" || c === pediaTab));
   const cards = groups.flatMap(c => (CAT[c] || []).map(v => ({...v, _group:c}))).map(v => {
@@ -1738,13 +1929,33 @@ function renderPedia() {
       };
       if (civicDesc[v.civic]) parts.push("市政效果：" + civicDesc[v.civic]);
     }
-    return '<div class="pedia-card"><b>' + v.n + '</b> [' + w + '×' + d + '] ' + v.c + ' 文<div class="pedia-sub">' + parts.join('<br>') + '</div></div>';
+    if (v.ent) {
+      const entDesc = {
+        stable: "繁華都會解鎖・飼養與繁殖駿馬（每座上限 4 匹，消耗小麥加快成長）",
+        track: "需先建馬廄・訓練駿馬提升訓練度，馬匹會於跑道繞圈奔馳",
+        arena: "需先建馬場並訓馬・舉辦多輪晉級賽馬大會，全鎮與玩家可下注博弈"
+      };
+      if (entDesc[v.ent]) parts.push("娛樂設施：" + entDesc[v.ent]);
+    }
+    return '<div class="pedia-card"><b>' + v.n + '</b>　[' + w + '×' + d + ']　' + v.c + ' 文<div class="pedia-sub">' + parts.join('<br>') + '</div></div>';
   }).join("");
   const empty = '<div class="pedia-sub">此分類目前沒有可列出的項目。</div>';
   $("#pediaBody").innerHTML = tabHtml + (cards || empty);
 }
 $("#pediaBody").addEventListener("click", e => { const b = e.target.closest(".pedia-tab"); if (!b) return; pediaTab = b.dataset.ptab; renderPedia(); });
+function checkEntPrereq(T) {
+  if (T.cat !== "ent") return { ok: true };
+  if (townStage < (T.unlockStage || 3)) return { ok: false, reason: "需先晉升為「繁華都會」方可解鎖娛樂設施" };
+  const ec = getEntCounts();
+  if (T.ent === "track" && ec.stables < 1) return { ok: false, reason: "需先建成至少 1 座「馬廄」養馬，方可興建馬場" };
+  if (T.ent === "arena") {
+    if (ec.tracks < 1) return { ok: false, reason: "需先建成「馬場」並訓練馬匹，方可興建賽馬競技場" };
+    if (getTrainedAdultHorses().length < 2) return { ok: false, reason: "需至少有 2 匹成年駿馬在馬場訓練度達 25 以上，方可開啟競技場" };
+  }
+  return { ok: true };
+}
 function canPlaceB(x, y, T, dir, self) {
+  if (!self && T.cat === "ent" && !checkEntPrereq(T).ok) return false;
   for (const [cx0, cy0] of getFootprint(x, y, T, dir)) { const g = getB(cx0, cy0); if (!inW(cx0, cy0) || isW(cx0, cy0) || hasRoad(cx0, cy0) || (g && g !== self)) return false; }
   return T.cat === "park" || fpAdj(x, y, T, dir);
 }
@@ -1772,7 +1983,7 @@ function updBar() {
 function pick(k) {
   cancelMove();
   tool = k; hideCard(); $("#resCard").style.display = "none"; renderSub(); updBar();
-  say({ look: "點居民看檔案，點建築看資訊", road: "拖曳鋪路（兩指移動畫面）", zone: "按住拖曳框選土地指定行政區劃", civic: "點擊路旁空地興建公共設施", culture: "點擊路旁空地興建書院、文廟等文教設施", bridge: "大橋蓋在河面，小橋點在池塘上", del: "點擊或拖曳拆除", park: "園景可蓋在任何空地" }[k] || "點擊空地建造，要蓋在路旁");
+  say({ look: "點居民看檔案，點建築看資訊", road: "拖曳鋪路（兩指移動畫面）", zone: "按住拖曳框選土地指定行政區劃", civic: "點擊路旁空地興建公共設施", culture: "點擊路旁空地興建書院、文廟等文教設施", ent: "繁華都會解鎖：先建馬廄養馬 → 再建馬場訓馬 → 最後建賽馬競技場開賽", bridge: "大橋蓋在河面，小橋點在池塘上", del: "點擊或拖曳拆除", park: "園景可蓋在任何空地" }[k] || "點擊空地建造，要蓋在路旁");
   dirty();
 }
 TOOLS.forEach(t => {
@@ -2018,10 +2229,15 @@ function step(d) {
         if (T.cat === "shop") addChronicle("商業", "首間商鋪「" + T.n + "」開張營業。", "first_shop");
         if (T.cat === "work") addChronicle("百工", "首座作坊「" + T.n + "」建成投產。", "first_work");
         if (T.cat === "farm") addChronicle("農桑", "首片「" + T.n + "」開墾完成。", "first_farm");
+        if (T.ent === "stable") { populateStable(b); addChronicle("娛樂", "首座「馬廄」落成，開始蓄養名駒。", "first_stable"); }
+        if (T.ent === "track") addChronicle("娛樂", "「馬場」建成，駿馬開始日常繞場訓練。", "first_track");
+        if (T.ent === "arena") { addChronicle("娛樂", "「賽馬競技場」盛大落成，全鎮可舉辦賽馬大會！", "first_arena"); say("🏇 賽馬競技場落成！點擊頂部「賽馬」即可開賽！"); }
       }
     }
     else if (T.cat === "house" && !b.hk) populateHouse(b);
+    else if (T.ent === "stable") populateStable(b);
   });
+  stepHorses(d);
   acc += d; if (acc >= 10) { acc -= 10; tick(); }
   // 自然天氣自動輪替
   if (weatherAuto) {
@@ -2195,6 +2411,23 @@ function drawB(b, ts) {
     else if (dc === "logs") { LB(.08, d0 - .16, .42, d0 - .02, 0, 5, "#b08a5e", "#7a5b3b", "#c29c6c"); LB(.12, d0 - .14, .38, d0 - .04, 5, 9, "#b08a5e", "#7a5b3b", "#c29c6c"); }
     else if (dc === "yarn") [["#c94f4f", .08], ["#4f7bc9", .3], ["#e0b13a", .52]].forEach(k => LB(k[1], d0 - .16, k[1] + .16, d0 - .02, 0, 6, k[0], k[0], k[0]));
     else if (dc === "jars") [.2, .4, .6].forEach(j => { const q = Q(j, d0 - .08, 0); cx.fillStyle = "#8a5a3a"; cx.beginPath(); cx.ellipse(q[0], q[1] - 4, 3.5, 4.5, 0, 0, 7); cx.fill(); });
+    else if (dc === "stable" || dc === "track" || dc === "arena") {
+      // 畫出沙土跑道與奔跑中的駿馬
+      const padR = dc === "stable" ? 0.16 : 0.22;
+      poly([Q(padR, padR, h + 0.5), Q(w0 - padR, padR, h + 0.5), Q(w0 - padR, d0 - padR, h + 0.5), Q(padR, d0 - padR, h + 0.5)], "#c9a878", "#8a6a44");
+      const hList = Array.from(horses.values()).slice(0, dc === "arena" ? 6 : dc === "track" ? 4 : 2);
+      hList.forEach((hrObj, idx) => {
+        const ang = (ts / (dc === "stable" ? 1800 : 750)) + idx * (Math.PI * 2 / Math.max(1, hList.length));
+        const rx = (w0 * 0.5) + Math.cos(ang) * (w0 * 0.28);
+        const ry = (d0 * 0.5) + Math.sin(ang) * (d0 * 0.28);
+        const qp = Q(rx, ry, h + 2);
+        const coat = HORSE_COATS[hrObj.coatIdx % HORSE_COATS.length];
+        cx.fillStyle = coat.body;
+        cx.beginPath(); cx.ellipse(qp[0], qp[1], 4.2, 2.6, 0, 0, 7); cx.fill();
+        cx.fillStyle = coat.mane;
+        cx.beginPath(); cx.arc(qp[0] + Math.cos(ang) * 3, qp[1] - 2.5, 1.8, 0, 7); cx.fill();
+      });
+    }
   }
   cx.globalAlpha = 1;
   if (!done) {
@@ -2552,6 +2785,7 @@ function hud() {
   if (ecoOpen && (hudN++ % 4 === 0)) renderEco();
   if (chronOpen) renderChronicle();
   updateWxBadge();
+  updateRaceBadge();
   if (stageOpen) renderStageModal();
   if (wxOpen) renderWxModal();
   if (govOpen) renderGovModal();
@@ -2566,6 +2800,7 @@ function closeAllModals() {
   stageOpen = false; $("#stageModal").style.display = "none";
   wxOpen = false; $("#wxModal").style.display = "none";
   govOpen = false; $("#govModal").style.display = "none";
+  raceOpen = false; $("#raceModal").style.display = "none";
   resCardR = null; $("#resCard").style.display = "none";
   hideCard();
 }
@@ -2850,6 +3085,349 @@ $("#obsExit").onclick = () => setObserverMode(false);
 $("#bEco").onclick = () => { closeAllModals(); ecoOpen = true; $("#eco").style.display = "flex"; renderEco(); };
 $("#ecoX").onclick = () => { ecoOpen = false; $("#eco").style.display = "none"; };
 
+
+// ============================================================
+// 13. 賽馬大會多輪晉級賽制與押注結算
+// ============================================================
+function getBracketRounds(count) {
+  if (count <= 4) return ["四強準決賽", "冠亞決戰賽"];
+  if (count <= 8) return ["八強初賽", "敗部復活賽", "四強晉級賽", "冠亞決戰賽"];
+  if (count <= 16) return ["十六強初賽", "敗部復活賽", "八強晉級賽", "四強準決賽", "冠亞決戰賽"];
+  return ["三十二強初賽", "敗部復活賽", "十六強晉級賽", "八強晉級賽", "四強準決賽", "冠亞決戰賽"];
+}
+
+function getWinMultiplier(count) {
+  if (count <= 4) return 3;
+  if (count <= 8) return 5;
+  if (count <= 16) return 8;
+  return 12;
+}
+
+function duelHorses(hA, hB) {
+  // 訓練度加權隨機（訓練度 0~100 影響基礎戰力，同時保留黑馬爆冷門空間）
+  const scoreA = (35 + (hA.train || 0) * 0.85) * (0.65 + Math.random() * 0.75);
+  const scoreB = (35 + (hB.train || 0) * 0.85) * (0.65 + Math.random() * 0.75);
+  return scoreA >= scoreB ? [hA, hB] : [hB, hA];
+}
+
+function runHorseRace() {
+  const ec = getEntCounts();
+  if (ec.arenas < 1) return say("需先建成「賽馬競技場」方可開賽");
+  const adults = getAdultHorses();
+  const sz = raceConfig.size;
+  if (adults.length < sz) return say("成年駿馬不足（目前 " + adults.length + " 匹，本賽制需 " + sz + " 匹）");
+
+  const betAmt = Math.max(10, Math.floor(raceConfig.betAmount || 0));
+  if (S.m < betAmt) return say("鎮庫銀兩不足以支付賭注（需 " + betAmt + " 文）");
+
+  // 組成參賽名單（先納入玩家指定馬匹，其餘從成年馬中隨機抽出）
+  const pool = [...adults];
+  const entrants = [];
+  (raceConfig.pickedIds || []).forEach(id => {
+    const idx = pool.findIndex(h => h.id === id);
+    if (idx >= 0 && entrants.length < sz) {
+      entrants.push(pool.splice(idx, 1)[0]);
+    }
+  });
+  while (entrants.length < sz && pool.length > 0) {
+    const idx = Math.random() * pool.length | 0;
+    entrants.push(pool.splice(idx, 1)[0]);
+  }
+
+  // 確認玩家押注的馬匹在出戰名單內（若未選則預設第 1 匹）
+  let playerBetHorse = entrants.find(h => h.id === raceConfig.betHorseId) || entrants[0];
+  raceConfig.betHorseId = playerBetHorse.id;
+
+  // 扣除玩家賭注
+  S.m -= betAmt;
+
+  // 居民自動參與押注（每人限賭 1 匹馬）
+  const residentBets = [];
+  let totalPool = betAmt;
+  residents.forEach(r => {
+    if (r.age < 16) return;
+    const spare = (r.wallet || 0) - RESERVE_CASH;
+    if (spare >= 15 && Math.random() < 0.65) {
+      const rStake = Math.min(45, Math.max(10, Math.floor(spare * 0.35)));
+      r.wallet -= rStake;
+      const pickH = randOf(entrants);
+      residentBets.push({ res: r, horseId: pickH.id, stake: rStake });
+      totalPool += rStake;
+    }
+  });
+  if (residentBets.length > 0) syncRp();
+
+  // 賽會抽取 10% 場地稅納入鎮庫
+  const arenaTax = Math.floor(totalPool * 0.10);
+  S.m += arenaTax;
+
+  // 執行多輪晉級賽制（含初賽、敗部復活賽、晉級賽、八強/四強/冠亞決戰賽）
+  const roundsLog = [];
+  const shuffled = [...entrants].sort(() => Math.random() - 0.5);
+
+  if (sz === 4) {
+    // 四強準決賽 -> 冠亞決戰賽
+    const [w1, l1] = duelHorses(shuffled[0], shuffled[1]);
+    const [w2, l2] = duelHorses(shuffled[2], shuffled[3]);
+    roundsLog.push({
+      title: "第一輪・四強準決賽",
+      matches: [
+        w1.name + " 勝 " + l1.name + "（晉級決戰）",
+        w2.name + " 勝 " + l2.name + "（晉級決戰）"
+      ]
+    });
+    const [champ, runner] = duelHorses(w1, w2);
+    roundsLog.push({
+      title: "最終輪・冠亞決戰賽",
+      matches: ["🏆 " + champ.name + " 力壓 " + runner.name + "，勇奪總冠軍！"]
+    });
+    finishRaceTournament(entrants, champ, runner, roundsLog, betAmt, playerBetHorse, residentBets, arenaTax);
+    return;
+  }
+
+  // 8 / 16 / 32 匹賽制：初賽 -> 敗部復活賽 -> 晉級賽 -> ... -> 冠亞決戰賽
+  const initWinners = [];
+  const initLosers = [];
+  const initMatches = [];
+  for (let i = 0; i < shuffled.length; i += 2) {
+    const [w, l] = duelHorses(shuffled[i], shuffled[i + 1]);
+    initWinners.push(w);
+    initLosers.push(l);
+    initMatches.push(w.name + " 勝 " + l.name);
+  }
+  const initLabel = sz === 32 ? "三十二強初賽" : sz === 16 ? "十六強初賽" : "八強初賽";
+  roundsLog.push({ title: "第一輪・" + initLabel, matches: initMatches });
+
+  // 敗部復活賽：初賽落敗者兩兩對決，勝者晉級復活！
+  const repechageWinners = [];
+  const repechageMatches = [];
+  for (let i = 0; i < initLosers.length; i += 2) {
+    const [rw, rl] = duelHorses(initLosers[i], initLosers[i + 1]);
+    repechageWinners.push(rw);
+    repechageMatches.push(rw.name + " 逆襲淘汰 " + rl.name + "（復活晉級）");
+  }
+  roundsLog.push({ title: "第二輪・敗部復活賽", matches: repechageMatches });
+
+  // 合併勝部與復活馬匹進行後續晉級賽（共 sz * 0.75 匹，先取前段晉級成標準 2^k 淘汰樹）
+  let activeBracket = [...initWinners, ...repechageWinners].sort(() => Math.random() - 0.5);
+  // 若為 3 的倍數（如 6、12、24 匹），先進行「晉級資格賽」篩選至 4 / 8 / 16 強
+  const targetPow2 = sz / 2; // 8->4, 16->8, 32->16
+  const playInCount = activeBracket.length - targetPow2; // 6-4=2場, 12-8=4場, 24-16=8場
+  const nextRoundHorses = [];
+  const promoMatches = [];
+  for (let i = 0; i < playInCount * 2; i += 2) {
+    const [pw, pl] = duelHorses(activeBracket[i], activeBracket[i + 1]);
+    nextRoundHorses.push(pw);
+    promoMatches.push(pw.name + " 勝 " + pl.name);
+  }
+  for (let i = playInCount * 2; i < activeBracket.length; i++) {
+    nextRoundHorses.push(activeBracket[i]);
+  }
+  const promoLabel = targetPow2 === 16 ? "十六強晉級賽" : targetPow2 === 8 ? "八強晉級賽" : "四強晉級賽";
+  roundsLog.push({ title: "第三輪・" + promoLabel, matches: promoMatches });
+
+  // 標準單敗淘汰直至冠亞決戰賽
+  let cur = nextRoundHorses;
+  while (cur.length > 2) {
+    const nxt = [];
+    const mList = [];
+    for (let i = 0; i < cur.length; i += 2) {
+      const [w, l] = duelHorses(cur[i], cur[i + 1]);
+      nxt.push(w);
+      mList.push(w.name + " 勝 " + l.name);
+    }
+    const rName = cur.length === 16 ? "十六強賽" : cur.length === 8 ? "八強賽" : "四強準決賽";
+    roundsLog.push({ title: rName, matches: mList });
+    cur = nxt;
+  }
+
+  const [champ, runner] = duelHorses(cur[0], cur[1]);
+  roundsLog.push({
+    title: "最終輪・冠亞決戰賽",
+    matches: ["🏆 " + champ.name + " 擊敗 " + runner.name + "，榮膺本屆總冠軍！"]
+  });
+
+  finishRaceTournament(entrants, champ, runner, roundsLog, betAmt, playerBetHorse, residentBets, arenaTax);
+}
+
+function finishRaceTournament(entrants, champ, runner, roundsLog, betAmt, playerBetHorse, residentBets, arenaTax) {
+  const mult = getWinMultiplier(entrants.length);
+  const day = Math.floor(S.t / 360) + 1;
+
+  // 更新馬匹戰績
+  entrants.forEach(h => { h.races = (h.races || 0) + 1; });
+  champ.wins = (champ.wins || 0) + 1;
+  champ.train = Math.min(100, +(champ.train + 3).toFixed(2));
+
+  // 玩家派彩
+  const playerWon = playerBetHorse.id === champ.id;
+  const playerPayout = playerWon ? betAmt * mult : 0;
+  if (playerWon) {
+    S.m += playerPayout;
+    ECO.hap = Math.min(100, (ECO.hap || 50) + 6);
+  } else {
+    ECO.hap = Math.min(100, (ECO.hap || 50) + 2);
+  }
+
+  // 居民派彩（猜中者賭金翻倍入個人錢包）
+  const winnersRes = [];
+  residentBets.forEach(b => {
+    if (b.horseId === champ.id) {
+      const winGold = b.stake * 2;
+      b.res.wallet = (b.res.wallet || 0) + winGold;
+      b.res.mood = Math.min(100, (b.res.mood || 60) + 12);
+      b.res.log.push("第" + day + "日 賽馬押中「" + champ.name + "」贏得 " + winGold + " 景元");
+      winnersRes.push(b.res.name + "(+" + winGold + "文)");
+    } else {
+      b.res.mood = Math.max(0, (b.res.mood || 60) - 2);
+    }
+  });
+  if (residentBets.length > 0) syncRp();
+
+  const summaryText = "第 " + day + " 日賽馬大會（" + entrants.length + " 匹參賽），駿馬「" + champ.name + "」奪魁！鎮庫收賽會稅 " + arenaTax + " 文" + (playerWon ? "，公庫押注大勝獲利 +" + playerPayout + " 文！" : "。");
+  addChronicle("賽馬", summaryText);
+
+  lastRaceReport = {
+    day,
+    size: entrants.length,
+    champ,
+    runner,
+    roundsLog,
+    playerBetHorse,
+    betAmt,
+    playerWon,
+    playerPayout,
+    mult,
+    arenaTax,
+    totalBettors: residentBets.length + 1,
+    winnersRes
+  };
+
+  if (playerWon) say("🏆 押中冠軍「" + champ.name + "」！獎金 +" + playerPayout + " 文已入鎮庫！");
+  else say("🏇 賽馬結束！冠軍為「" + champ.name + "」（鎮庫獲賽會稅 +" + arenaTax + " 文）");
+
+  renderRaceModal();
+  dirty();
+}
+
+function renderRaceModal() {
+  const ec = getEntCounts();
+  const allH = Array.from(horses.values());
+  const adults = getAdultHorses();
+
+  if (ec.arenas < 1) {
+    $("#raceBody").innerHTML = '<div class="stg-box">尚未建成「賽馬競技場」。請依序興建：<b>馬廄（養馬）→ 馬場（訓馬）→ 賽馬競技場</b>。</div>';
+    return;
+  }
+
+  // 賽制規模按鈕（4 / 8 / 16 / 32 匹）
+  const sizes = [4, 8, 16, 32];
+  const sizeBtns = sizes.map(sz => {
+    const disabled = adults.length < sz ? " disabled" : "";
+    const cls = "race-opt" + (raceConfig.size === sz ? " on" : "");
+    return '<button class="' + cls + '" data-rsz="' + sz + '"' + disabled + '>' + sz + ' 匹賽制<br><small>冠軍 ×' + getWinMultiplier(sz) + '倍</small></button>';
+  }).join("");
+
+  // 賭注金額按鈕
+  const bets = [50, 100, 200, 500];
+  const betBtns = bets.map(amt => {
+    const cls = "race-opt" + (raceConfig.betAmount === amt ? " on" : "");
+    return '<button class="' + cls + '" data-rbet="' + amt + '">' + amt + ' 文</button>';
+  }).join("");
+
+  // 清理無效的指定馬與押注馬
+  raceConfig.pickedIds = (raceConfig.pickedIds || []).filter(id => adults.some(h => h.id === id));
+  if (!adults.some(h => h.id === raceConfig.betHorseId)) {
+    raceConfig.betHorseId = adults.length ? adults[0].id : null;
+  }
+
+  const horseChips = adults.map(h => {
+    const isPicked = raceConfig.pickedIds.includes(h.id);
+    const isBet = raceConfig.betHorseId === h.id;
+    const coat = HORSE_COATS[h.coatIdx % HORSE_COATS.length];
+    return '<div class="horse-chip' + (isBet ? ' bet' : isPicked ? ' sel' : '') + '">' +
+      '<span>🐴 <b>' + h.name + '</b>（' + coat.name + '·' + Math.floor(h.age) + '歲·訓' + Math.floor(h.train) + '·勝' + h.wins + '）</span>' +
+      '<button type="button" data-pickh="' + h.id + '" style="padding:2px 6px;font-size:.74rem;border-radius:6px;border:1px solid rgba(29,58,53,.3);background:rgba(255,255,255,.5);cursor:pointer">' + (isPicked ? '已指定出賽' : '指定出賽') + '</button>' +
+      '<button type="button" data-beth="' + h.id + '" style="padding:2px 6px;font-size:.74rem;border-radius:6px;border:1px solid #8a5f12;background:' + (isBet ? '#8a5f12;color:#fff' : 'rgba(255,255,255,.6)') + ';cursor:pointer">' + (isBet ? '★本輪押注' : '押這匹') + '</button>' +
+      '</div>';
+  }).join("");
+
+  const roundsPreview = getBracketRounds(raceConfig.size).join(" → ");
+  const canStart = adults.length >= raceConfig.size && S.m >= raceConfig.betAmount;
+
+  let reportHtml = "";
+  if (lastRaceReport) {
+    const rep = lastRaceReport;
+    const rRounds = rep.roundsLog.map(rdItem =>
+      '<div class="round-box"><div class="round-title">' + rdItem.title + '</div><div>' + rdItem.matches.join(" ｜ ") + '</div></div>'
+    ).join("");
+    reportHtml = '<div class="stg-box" style="margin-top:10px;border-color:#8a5f12">' +
+      '<div><b>📜 上屆賽事戰報（第 ' + rep.day + ' 日・' + rep.size + ' 匹賽制）</b></div>' +
+      '<div>總冠軍：<b>🏆 ' + rep.champ.name + '</b>　亞軍：<b>' + rep.runner.name + '</b></div>' +
+      '<div>你的押注：<b>' + rep.playerBetHorse.name + '</b>（' + rep.betAmt + ' 文）→ ' +
+      (rep.playerWon ? '<span class="stg-ok">猜中奪冠！獎金 +' + rep.playerPayout + ' 文入鎮庫</span>' : '<span class="stg-lack">未奪冠</span>') + '</div>' +
+      '<div>居民參與：共 ' + (rep.totalBettors - 1) + ' 位居民下注，賽會稅 +' + rep.arenaTax + ' 文；猜中翻倍得獎居民：' + (rep.winnersRes.length ? rep.winnersRes.join("、") : "無") + '</div>' +
+      rRounds + '</div>';
+  }
+
+  $("#raceBody").innerHTML =
+    '<div class="stg-box">' +
+    '<div>廄內馬匹總數：<b>' + allH.length + '</b> 匹（可出賽成年馬：<b>' + adults.length + '</b> 匹｜馬廄 ' + ec.stables + ' 座・馬場 ' + ec.tracks + ' 座）</div>' +
+    '<div>賽制流程預覽：<b>' + roundsPreview + '</b></div>' +
+    '<div style="font-size:.78rem;opacity:.85">規則：每人（包含玩家與鎮上居民）每場限賭 1 匹馬，開賽時若指定出賽馬匹不足賽制人數，其餘名額由系統從成年馬中隨機抽出。</div>' +
+    '</div>' +
+    '<div><b>1. 選擇上場馬匹規模</b>（需擁有對應數量之成年馬）</div>' +
+    '<div class="race-grid">' + sizeBtns + '</div>' +
+    '<div><b>2. 設定本場玩家賭注</b>（當前鎮庫：' + Math.floor(S.m) + ' 文）</div>' +
+    '<div class="race-grid">' + betBtns + '</div>' +
+    '<div><b>3. 指定出戰愛馬（可選）與押注目標（必選 1 匹）</b></div>' +
+    '<div style="margin:4px 0 8px">' + (horseChips || '<span class="stg-lack">目前尚無成年馬匹，請等待馬廄幼駒長大！</span>') + '</div>' +
+    '<button id="btnStartRace" style="width:100%;padding:10px;border-radius:9px;background:var(--amb);border:1px solid #8a5f12;font-weight:bold;font-size:.95rem;cursor:pointer"' + (canStart ? '' : ' disabled') + '>' +
+    (canStart ? '🏁 鳴鑼開賽！（押注 ' + raceConfig.betAmount + ' 文）' : '成年馬匹數或鎮庫銀兩不足，暫無法開賽') + '</button>' +
+    reportHtml;
+}
+
+$("#raceBody").addEventListener("click", e => {
+  const szBtn = e.target.closest("[data-rsz]");
+  if (szBtn && !szBtn.disabled) {
+    raceConfig.size = Number(szBtn.dataset.rsz);
+    renderRaceModal();
+    return;
+  }
+  const betBtn = e.target.closest("[data-rbet]");
+  if (betBtn) {
+    raceConfig.betAmount = Number(betBtn.dataset.rbet);
+    renderRaceModal();
+    return;
+  }
+  const pickBtn = e.target.closest("[data-pickh]");
+  if (pickBtn) {
+    const id = Number(pickBtn.dataset.pickh);
+    const idx = raceConfig.pickedIds.indexOf(id);
+    if (idx >= 0) raceConfig.pickedIds.splice(idx, 1);
+    else if (raceConfig.pickedIds.length < raceConfig.size) raceConfig.pickedIds.push(id);
+    else say("指定出賽馬匹已達本場上限");
+    renderRaceModal();
+    return;
+  }
+  const betHBtn = e.target.closest("[data-beth]");
+  if (betHBtn) {
+    const id = Number(betHBtn.dataset.beth);
+    raceConfig.betHorseId = id;
+    if (!raceConfig.pickedIds.includes(id) && raceConfig.pickedIds.length < raceConfig.size) {
+      raceConfig.pickedIds.push(id);
+    }
+    renderRaceModal();
+    return;
+  }
+  if (e.target.id === "btnStartRace") {
+    runHorseRace();
+  }
+});
+
+$("#bRace").onclick = () => { closeAllModals(); raceOpen = true; $("#raceModal").style.display = "flex"; renderRaceModal(); };
+$("#raceX").onclick = () => { raceOpen = false; $("#raceModal").style.display = "none"; };
+
 // ============================================================
 // 12. 啟動
 // ============================================================
@@ -2893,3 +3471,4 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) save(
 })();
 </script>
 </body>
+Balancing town stage requirements and horse racing progression
