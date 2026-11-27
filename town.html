@@ -1720,7 +1720,7 @@ function showCard(b) {
     if (T.ent === "stable") {
       const sk = K(b.x, b.y);
       const myH = Array.from(horses.values()).filter(h => h.stableKey === sk);
-      t += "\n廄內駿馬（" + myH.length + "/4）：" + (myH.map(h => h.name + "(" + (h.age >= 1 ? "成年" : "幼駒") + "·訓" + Math.floor(h.train) + ")").join("、") || "暫無");
+      t += "\n廄內駿馬（" + myH.length + "/4）：" + (myH.map(h => '<b>' + h.name + '</b>(' + (h.age >= 1 ? "成年" : "幼駒") + "·訓" + Math.floor(h.train) + ') <button type="button" onclick="showHorseLore(' + h.id + ')" style="padding:1px 6px;font-size:.74rem;border-radius:5px;border:1px solid rgba(29,58,53,.3);background:rgba(211,154,47,.3);cursor:pointer;vertical-align:middle;">典故</button>').join("、") || "暫無");
     } else if (T.ent === "track") {
       const trainees = getAdultHorses().length;
       t += "\n在訓成年駿馬：" + trainees + " 匹（訓練度越高，賽馬奪冠機率越高）";
@@ -1737,7 +1737,7 @@ function showCard(b) {
   const movable = !(T.k === "pond" || T.k === "pavilion" || b.br);
   $("#cardRot").style.display = movable ? "block" : "none";
   $("#cardMove").style.display = movable ? "block" : "none";
-  $("#cardT").textContent = t; $("#cardDel").textContent = "移除（退還 " + b.c + " 文）"; $("#card").style.display = "flex";
+  $("#cardT").innerHTML = t; $("#cardDel").textContent = "移除（退還 " + b.c + " 文）"; $("#card").style.display = "flex";
 }
 function hideCard() { cardB = null; $("#card").style.display = "none"; }
 function canUpgrade(b) {
@@ -3416,7 +3416,8 @@ function renderRaceModal() {
     const isBet = raceConfig.betHorseId === h.id;
     const coat = HORSE_COATS[h.coatIdx % HORSE_COATS.length];
     return '<div class="horse-chip' + (isBet ? ' bet' : isPicked ? ' sel' : '') + '">' +
-      '<span onclick="showHorseLore(' + h.id + ')" style="cursor:pointer;" title="點擊查看歷史背景">🐴 <b style="color:#8a5f12;text-decoration:underline;">' + h.name + '</b>（' + coat.name + '·' + Math.floor(h.age) + '歲·訓' + Math.floor(h.train) + '·勝' + h.wins + '）</span>' +
+      '<span>🐴 <b>' + h.name + '</b>（' + coat.name + '·' + Math.floor(h.age) + '歲·訓' + Math.floor(h.train) + '·勝' + h.wins + '）</span>' +
+'<button type="button" onclick="showHorseLore(' + h.id + ')" style="padding:2px 6px;font-size:.74rem;border-radius:6px;border:1px solid rgba(29,58,53,.3);background:rgba(211,154,47,.25);cursor:pointer">典故</button>' +
       '<button type="button" data-pickh="' + h.id + '" style="padding:2px 6px;font-size:.74rem;border-radius:6px;border:1px solid rgba(29,58,53,.3);background:rgba(255,255,255,.5);cursor:pointer">' + (isPicked ? '已指定出賽' : '指定出賽') + '</button>' +
       '<button type="button" data-beth="' + h.id + '" style="padding:2px 6px;font-size:.74rem;border-radius:6px;border:1px solid #8a5f12;background:' + (isBet ? '#8a5f12;color:#fff' : 'rgba(255,255,255,.6)') + ';cursor:pointer">' + (isBet ? '★本輪押注' : '押這匹') + '</button>' +
       '</div>';
