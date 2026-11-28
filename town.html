@@ -595,6 +595,25 @@ function genHorseName() {
   return randOf(HORSE_P1) + "#" + nextHorseId;
 }
 
+function mkHorse(o) {
+  o = o || {};
+  const id = nextHorseId++;
+  const names = new Set(Array.from(horses.values()).map(h => h.name));
+  const fam = (Math.random() < 0.5 && FAMOUS_HORSES.some(f => !names.has(f.name))) ? pickFamousHorseData() : null;
+  const h = {
+    id: id,
+    name: fam ? fam.name : genHorseName(),
+    coatIdx: Math.floor(Math.random() * HORSE_COATS.length),
+    age: o.age == null ? 1 : o.age,
+    train: o.train || 0,
+    wins: 0, races: 0,
+    stableKey: o.stableKey,
+    status: "馬廄休養"
+  };
+  if (fam) { h.era = fam.era; h.tier = fam.tier; h.tierName = fam.tierName; h.desc = fam.desc; h.spd = fam.spd; h.stam = fam.stam; }
+  horses.set(id, h);
+  return h;
+}  
 
 function getEntCounts() {
   let stables = 0, tracks = 0, arenas = 0;
